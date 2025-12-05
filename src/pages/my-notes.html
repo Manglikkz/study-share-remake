@@ -1,0 +1,214 @@
+<!-- src/pages/my-notes.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#06b6d4">
+  <title>Catatan Saya - Catatan Sekolah</title>
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body class="pb-20 md:pb-0">
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Page Header -->
+    <div class="flex items-center justify-between mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-gray-900">Catatan Saya</h1>
+        <p class="text-gray-500" id="notes-count">Memuat...</p>
+      </div>
+      <a href="/pages/create.html" class="btn-primary">
+        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Upload
+      </a>
+    </div>
+
+    <!-- Notes Grid -->
+    <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <!-- Notes will be loaded here -->
+    </div>
+
+    <!-- Loading -->
+    <div id="notes-loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    </div>
+
+    <!-- Empty State -->
+    <div id="notes-empty" class="hidden text-center py-16">
+      <div class="w-20 h-20 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-10 h-10 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-medium text-gray-900 mb-2">Belum ada catatan</h3>
+      <p class="text-gray-500 mb-4">Kamu belum upload catatan apapun</p>
+      <a href="/pages/create.html" class="btn-primary">
+        Upload Catatan Pertama
+      </a>
+    </div>
+
+    <!-- Login Required -->
+    <div id="login-required" class="hidden text-center py-16">
+      <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-medium text-gray-900 mb-2">Login diperlukan</h3>
+      <p class="text-gray-500 mb-4">Silakan login untuk melihat catatan kamu</p>
+      <a href="/pages/login.html" class="btn-primary">
+        Masuk
+      </a>
+    </div>
+  </main>
+
+  <!-- Bottom Nav -->
+  <div id="bottom-nav"></div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop hidden">
+    <div class="modal p-6">
+      <h3 class="text-lg font-bold text-gray-900 mb-2">Hapus Catatan?</h3>
+      <p class="text-gray-600 mb-6">Catatan yang dihapus tidak bisa dikembalikan.</p>
+      <div class="flex gap-3">
+        <button id="cancel-delete" class="btn-secondary flex-1">Batal</button>
+        <button id="confirm-delete" class="btn-danger flex-1">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../js/main.js"></script>
+  <script type="module">
+    import { auth } from '../js/auth.js';
+    import { api } from '../js/api.js';
+    import { createNoteCardSkeleton } from '../js/components.js';
+    import { subjectLabels, timeAgo, formatNumber, showToast, escapeHtml } from '../js/utils.js';
+
+    let deleteNoteId = null;
+
+    async function init() {
+      const user = await auth.init();
+      
+      const notesGrid = document.getElementById('notes-grid');
+      const notesLoading = document.getElementById('notes-loading');
+      const notesEmpty = document.getElementById('notes-empty');
+      const notesCount = document.getElementById('notes-count');
+      const loginRequired = document.getElementById('login-required');
+
+      if (!user) {
+        loginRequired.classList.remove('hidden');
+        return;
+      }
+
+      // Show loading
+      notesLoading.innerHTML = Array(6).fill(createNoteCardSkeleton()).join('');
+
+      try {
+        const { notes } = await api.getNotes({ author: user.id, limit: 100 });
+        
+        notesLoading.innerHTML = '';
+        notesCount.textContent = `${notes.length} catatan`;
+
+        if (notes.length === 0) {
+          notesEmpty.classList.remove('hidden');
+          return;
+        }
+
+        notesGrid.innerHTML = notes.map(note => `
+          <div class="card overflow-hidden">
+            <a href="/pages/note.html?id=${note.id}" class="block">
+              <img 
+                src="${note.imageUrl}" 
+                alt="${escapeHtml(note.title)}"
+                class="w-full aspect-[4/3] object-cover"
+                loading="lazy"
+              >
+            </a>
+            <div class="p-4">
+              <span class="subject-pill mb-2 inline-block">
+                ${subjectLabels[note.subject] || note.subject}
+              </span>
+              <h3 class="font-semibold text-gray-900 line-clamp-2 mb-2">
+                <a href="/pages/note.html?id=${note.id}" class="hover:text-primary-600">
+                  ${escapeHtml(note.title)}
+                </a>
+              </h3>
+              <div class="flex items-center justify-between text-sm text-gray-500">
+                <span>${timeAgo(note.createdAt)}</span>
+                <div class="flex items-center gap-3">
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/>
+                    </svg>
+                    ${formatNumber(note.likesCount)}
+                  </span>
+                  <span class="flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                    </svg>
+                    ${formatNumber(note.commentsCount)}
+                  </span>
+                </div>
+              </div>
+              
+              <!-- Actions -->
+              <div class="flex gap-2 mt-4 pt-4 border-t border-gray-100">
+                <a href="/pages/create.html?edit=${note.id}" class="btn-secondary flex-1 text-sm">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                  </svg>
+                  Edit
+                </a>
+                <button class="btn-ghost text-red-500 hover:bg-red-50 flex-1 text-sm delete-note-btn" data-id="${note.id}">
+                  <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                  Hapus
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Setup delete buttons
+        document.querySelectorAll('.delete-note-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            deleteNoteId = btn.dataset.id;
+            document.getElementById('delete-modal').classList.remove('hidden');
+          });
+        });
+
+      } catch (error) {
+        console.error('Failed to load notes:', error);
+        showToast('Gagal memuat catatan', 'error');
+      }
+    }
+
+    // Delete modal handlers
+    document.getElementById('cancel-delete').addEventListener('click', () => {
+      document.getElementById('delete-modal').classList.add('hidden');
+      deleteNoteId = null;
+    });
+
+    document.getElementById('confirm-delete').addEventListener('click', async () => {
+      if (!deleteNoteId) return;
+
+      try {
+        await api.deleteNote(deleteNoteId);
+        showToast('Catatan berhasil dihapus', 'success');
+        document.getElementById('delete-modal').classList.add('hidden');
+        // Reload page
+        window.location.reload();
+      } catch (error) {
+        showToast('Gagal menghapus catatan', 'error');
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

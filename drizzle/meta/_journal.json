@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1764932039241,
+      "tag": "0000_slow_sheva_callister",
+      "breakpoints": true
+    }
+  ]
+}

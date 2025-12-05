@@ -1,0 +1,162 @@
+<!-- src/pages/admin/notes.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kelola Catatan - Admin</title>
+  <link href="../../css/style.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+  <!-- Layout -->
+  <div id="admin-layout"></div>
+
+  <!-- Main Content -->
+  <main class="admin-content">
+    <div class="admin-page">
+      <!-- Header -->
+      <div class="admin-header">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-gray-900">Kelola Catatan</h1>
+            <p class="text-gray-500 mt-1">Semua catatan yang diupload</p>
+          </div>
+          
+          <!-- Filters -->
+          <div class="flex flex-col sm:flex-row gap-3">
+            <!-- Subject Filter -->
+            <select id="subject-filter" class="input text-sm py-2">
+              <option value="">Semua Mapel</option>
+              <option value="b_arab">B. Arab</option>
+              <option value="nahwu">Nahwu</option>
+              <option value="shorof">Shorof</option>
+              <option value="tahfidz">Tahfidz</option>
+              <option value="aqidah">Aqidah</option>
+              <option value="fiqih">Fiqih</option>
+              <option value="hadits">Hadits</option>
+              <option value="adab_akhlaq">Adab & Akhlaq</option>
+              <option value="b_inggris">B. Inggris</option>
+              <option value="mtk">Matematika</option>
+              <option value="bootcamp">Bootcamp</option>
+            </select>
+
+            <!-- Search -->
+            <div class="relative">
+              <input 
+                type="search" 
+                id="search-input"
+                placeholder="Cari catatan..."
+                class="input pl-10 text-sm py-2"
+              >
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="admin-body">
+        <!-- Stats -->
+        <div class="flex items-center gap-4 mb-6">
+          <div class="bg-white px-4 py-2 rounded-xl border border-gray-200">
+            <span class="text-sm text-gray-500">Total: </span>
+            <span class="font-bold text-gray-900" id="total-notes">-</span>
+          </div>
+        </div>
+
+        <!-- Notes Grid (Mobile) / Table (Desktop) -->
+        <div class="card overflow-hidden">
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Catatan</th>
+                  <th>Mapel</th>
+                  <th>Author</th>
+                  <th>Stats</th>
+                  <th>Tanggal</th>
+                  <th class="text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="notes-table">
+                <tr>
+                  <td colspan="6" class="text-center py-8">
+                    <svg class="animate-spin w-6 h-6 mx-auto mb-2 text-gray-400" fill="none" viewBox="0 0 24 24">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <p class="text-gray-500">Memuat data...</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Cards -->
+          <div class="md:hidden divide-y divide-gray-100" id="notes-cards">
+            <div class="p-6 text-center">
+              <svg class="animate-spin w-6 h-6 mx-auto mb-2 text-gray-400" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+              <p class="text-gray-500">Memuat data...</p>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
+            <p class="text-sm text-gray-500" id="pagination-info">Menampilkan 0 dari 0</p>
+            <div class="flex gap-2">
+              <button id="prev-btn" class="btn-secondary text-sm" disabled>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span class="hidden sm:inline">Prev</span>
+              </button>
+              <button id="next-btn" class="btn-secondary text-sm" disabled>
+                <span class="hidden sm:inline">Next</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Delete Modal -->
+  <div id="delete-modal" class="modal-backdrop hidden">
+    <div class="modal p-6">
+      <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-gray-900 text-center mb-2">Hapus Catatan?</h3>
+      <p class="text-gray-600 text-center mb-6" id="delete-note-title"></p>
+      <div class="flex gap-3">
+        <button id="cancel-delete" class="btn-secondary flex-1">Batal</button>
+        <button id="confirm-delete" class="btn-danger flex-1">Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Preview Modal -->
+  <div id="image-modal" class="fixed inset-0 z-50 hidden bg-black/90 flex items-center justify-center p-4">
+    <button id="close-image-modal" class="absolute top-4 right-4 p-2 text-white hover:bg-white/10 rounded-full">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <img id="preview-image" src="" alt="" class="max-w-full max-h-full object-contain">
+  </div>
+
+  <script type="module" src="notes.js"></script>
+</body>
+</html>

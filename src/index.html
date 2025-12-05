@@ -1,0 +1,218 @@
+<!-- src/index.html (updated) -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <title>Catatan Sekolah - Platform Berbagi Catatan Pelajaran</title>
+  <meta name="title" content="Catatan Sekolah - Platform Berbagi Catatan Pelajaran">
+  <meta name="description" content="Lihat dan bagikan catatan pelajaran. B. Arab, Nahwu, Shorof, Tahfidz, Fiqih, dan lainnya. Belajar bersama jadi lebih mudah!">
+  <meta name="keywords" content="catatan sekolah, catatan pelajaran, nahwu, shorof, fiqih, tahfidz, belajar islam">
+  <meta name="author" content="Catatan Sekolah">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Theme & Mobile -->
+  <meta name="theme-color" content="#06b6d4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Catatan">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://catatan-sekolah.vercel.app/">
+  <meta property="og:title" content="Catatan Sekolah - Platform Berbagi Catatan Pelajaran">
+  <meta property="og:description" content="Lihat dan bagikan catatan pelajaran. Belajar bersama jadi lebih mudah!">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:site_name" content="Catatan Sekolah">
+  <meta property="og:locale" content="id_ID">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://catatan-sekolah.vercel.app/">
+  <meta name="twitter:title" content="Catatan Sekolah - Platform Berbagi Catatan Pelajaran">
+  <meta name="twitter:description" content="Lihat dan bagikan catatan pelajaran. Belajar bersama jadi lebih mudah!">
+  <meta name="twitter:image" content="/og-image.png">
+  
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- DNS Prefetch -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  
+  <!-- Preload Critical CSS -->
+  <link rel="preload" href="./css/style.css" as="style">
+  
+  <!-- CSS -->
+  <link href="./css/style.css" rel="stylesheet">
+  
+  <!-- Inline Critical CSS -->
+  <style>
+    /* Critical above-fold styles */
+    body { opacity: 0; animation: fadeIn 0.3s ease forwards; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .skeleton { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+  </style>
+</head>
+<body class="pb-20 md:pb-0">
+  <!-- Header -->
+  <div id="header"></div>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <!-- Hero Section -->
+    <section class="mb-8 text-center py-8 md:py-12">
+      <h1 class="text-2xl md:text-4xl font-bold text-gray-900 mb-3">
+        📚 Catatan Sekolah
+      </h1>
+      <p class="text-gray-600 max-w-lg mx-auto">
+        Lihat dan bagikan catatan pelajaran. Belajar bersama jadi lebih mudah!
+      </p>
+    </section>
+
+    <!-- Filters -->
+    <section class="mb-6">
+      <div class="flex flex-col sm:flex-row gap-4">
+        <!-- Sort Tabs -->
+        <div class="filter-tabs flex-1">
+          <button class="filter-tab active" data-sort="terbaru">Terbaru</button>
+          <button class="filter-tab" data-sort="top">Top Like</button>
+          <button class="filter-tab" data-sort="terlama">Terlama</button>
+        </div>
+        
+        <!-- Subject Filter -->
+        <div class="relative">
+          <select id="subject-filter" class="input py-2 pr-10 appearance-none cursor-pointer">
+            <option value="">Semua Mapel</option>
+            <option value="b_arab">B. Arab</option>
+            <option value="nahwu">Nahwu</option>
+            <option value="shorof">Shorof</option>
+            <option value="tahfidz">Tahfidz</option>
+            <option value="aqidah">Aqidah</option>
+            <option value="fiqih">Fiqih</option>
+            <option value="hadits">Hadits</option>
+            <option value="adab_akhlaq">Adab & Akhlaq</option>
+            <option value="b_inggris">B. Inggris</option>
+            <option value="mtk">Matematika</option>
+            <option value="bootcamp">Bootcamp</option>
+          </select>
+          <svg class="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Notes Grid -->
+    <section id="notes-container">
+      <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      </div>
+      
+      <!-- Loading State -->
+      <div id="notes-loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      </div>
+
+      <!-- Empty State -->
+      <div id="notes-empty" class="hidden text-center py-16">
+        <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900 mb-1">Belum ada catatan</h3>
+        <p class="text-gray-500">Jadilah yang pertama upload catatan!</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="notes-error" class="hidden text-center py-16">
+        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900 mb-1">Gagal memuat catatan</h3>
+        <p class="text-gray-500 mb-4">Terjadi kesalahan saat memuat data</p>
+        <button onclick="window.location.reload()" class="btn-primary">Coba Lagi</button>
+      </div>
+
+      <!-- Load More -->
+      <div id="load-more-container" class="hidden text-center mt-8">
+        <button id="load-more-btn" class="btn-secondary">
+          <span id="load-more-text">Muat lebih banyak</span>
+          <svg id="load-more-spinner" class="hidden animate-spin w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav (Mobile) -->
+  <div id="bottom-nav"></div>
+
+  <!-- Install PWA Banner -->
+  <div id="install-banner" class="hidden fixed bottom-20 md:bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 bg-white rounded-2xl shadow-xl border border-gray-200 p-4 z-40">
+    <div class="flex items-start gap-3">
+      <div class="w-12 h-12 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+      </div>
+      <div class="flex-1">
+        <h4 class="font-bold text-gray-900">Install Aplikasi</h4>
+        <p class="text-sm text-gray-500 mb-3">Akses lebih cepat langsung dari homescreen</p>
+        <div class="flex gap-2">
+          <button id="install-btn" class="btn-primary text-sm py-2">Install</button>
+          <button id="dismiss-install" class="btn-ghost text-sm py-2">Nanti</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./js/main.js"></script>
+  <script type="module" src="./js/home.js"></script>
+  <script type="module" src="./js/pwa.js"></script>
+  
+  <!-- Register Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Catatan Sekolah",
+    "description": "Platform berbagi catatan pelajaran sekolah",
+    "url": "https://catatan-sekolah.vercel.app",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://catatan-sekolah.vercel.app/?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+</body>
+</html>
